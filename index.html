@@ -519,7 +519,7 @@
         <div class="job-role">Graduate Student Researcher</div>
         <ul>
           <li>Built a unified EMG-to-speech TRF pipeline across two corpora using Eelbrain boosting on Hilbert/TKEO features; identified a pre-onset EMG&ndash;speech coupling peak at <b>&minus;80 to &minus;110&nbsp;ms</b> via zero-shot transfer.</li>
-          <li>Designed a text-free dysarthric speech enhancement framework in wav2vec2 embedding space: structured forward corruption reversed via a factorized architecture with learned gating, reaching <b>0.864 STOI</b> and <b>2.829 PESQ</b> on TORGO, +<b>0.08 STOI</b> via MetricGAN+.</li>
+          <li>Designed a dysarthric speech enhancement framework in wav2vec2 embedding space needing no parallel data: structured forward corruption reversed via a factorized architecture with learned gating, reaching <b>0.864 STOI</b> and <b>2.829 PESQ</b> on TORGO, +<b>0.08 STOI</b> via MetricGAN+.</li>
         </ul>
       </div>
     </div>
@@ -553,7 +553,7 @@
   <section id="projects">
     <div class="section-head">
       <h2>Selected projects</h2>
-      <div class="section-note">9 of 17 repositories &middot; <a href="https://github.com/Sanjay180803" target="_blank">rest on GitHub</a></div>
+      <div class="section-note">10 of 18 repositories &middot; <a href="https://github.com/Sanjay180803" target="_blank">rest on GitHub</a></div>
     </div>
 
     <div class="filters">
@@ -565,6 +565,16 @@
     <div class="projects-grid" id="grid">
 
       <!-- SPEECH -->
+      <div class="card" data-cat="speech">
+        <div class="card-top"><h3>Dysarthric Speech Reconstruction using Diffusion Models</h3></div>
+        <div class="stack-tags"><span class="stack-tag">PyTorch</span><span class="stack-tag">Diffusion</span><span class="stack-tag">wav2vec2</span><span class="stack-tag">HiFi-GAN</span><span class="stack-tag">MetricGAN+</span></div>
+        <ul>
+          <li>Built a 30-step conditional diffusion process in wav2vec2 embedding space that simulates moderate dysarthria (hold-warp elongation, articulation, phonation, pause/rhythm) without parallel clean/dysarthric data.</li>
+          <li>Trained a text-conditioned reverse denoiser with a learned scale gate, sampling in 5 steps instead of 30; decoded via HiFi-GAN to <b>0.864 STOI</b> and <b>2.829 PESQ</b> on TORGO.</li>
+        </ul>
+        <div class="card-links"><a href="https://github.com/Sanjay180803/Dysarthric-Speech-reconstruction-using-Diffusion-Theory" target="_blank">Repository</a></div>
+      </div>
+
       <div class="card" data-cat="speech">
         <div class="card-top"><h3>E2E Dysarthric Voice Conversion using Contrastive Soft Units</h3></div>
         <div class="stack-tags"><span class="stack-tag">PyTorch</span><span class="stack-tag">Fairseq</span><span class="stack-tag">mHuBERT</span><span class="stack-tag">HiFi-GAN</span><span class="stack-tag">Kaldi</span><span class="stack-tag">Conformer</span></div>
