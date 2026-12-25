@@ -553,13 +553,13 @@
   <section id="projects">
     <div class="section-head">
       <h2>Selected projects</h2>
-      <div class="section-note">10 of 18 repositories &middot; <a href="https://github.com/Sanjay180803" target="_blank">rest on GitHub</a></div>
+      <div class="section-note">11 selected &middot; <a href="https://github.com/Sanjay180803" target="_blank">rest on GitHub</a></div>
     </div>
 
     <div class="filters">
       <button class="filter-btn" data-cat="speech">Speech &amp; Clinical AI</button>
       <button class="filter-btn" data-cat="systems">Systems &amp; Data Engineering</button>
-      <button class="filter-btn" data-cat="agentic">Agentic AI</button>
+      <button class="filter-btn" data-cat="agentic">LLMs &amp; Agentic AI</button>
     </div>
 
     <div class="projects-grid" id="grid">
@@ -638,7 +638,18 @@
         <div class="card-links"><a href="https://github.com/RP-1106/Streamora-Recommendation-System" target="_blank">Repository</a></div>
       </div>
 
-      <!-- AGENTIC -->
+      <!-- LLMs & AGENTIC -->
+      <div class="card" data-cat="agentic">
+        <div class="card-top"><h3>Learned KV-Cache Allocation for LLMs with Reinforcement Learning</h3></div>
+        <div class="stack-tags"><span class="stack-tag">PyTorch</span><span class="stack-tag">Qwen2.5-7B</span><span class="stack-tag">RLOO</span><span class="stack-tag">DPO</span><span class="stack-tag">AWR</span><span class="stack-tag">Slurm</span><span class="stack-tag">A40/A100</span></div>
+        <ul>
+          <li>Replicated Apple's KV Policy with <b>112</b> per-head RL agents on Qwen2.5-7B; traced weak agents to batch size and retrained at batch 128, lifting reward from <b>&minus;26.75 to &minus;6.77</b> and reaching a statistical tie with SnapKV.</li>
+          <li>Built a learned cost model and greedy knapsack planner that splits a fixed KV-cache budget across heads for each input, beating the best static split by <b>+14.3 points</b> at 5% memory (95% CI [+10.2, +18.6]) with <b>1.5 ms</b> overhead.</li>
+          <li>Diagnosed why RLOO, DPO and AWR fell short: the critic reward-hacked and off-policy evaluation broke down far from the logged data.</li>
+        </ul>
+        <div class="card-links"><a href="https://github.com/Sanjay180803/kvp-replication-kv-allocation" target="_blank">Repository</a></div>
+      </div>
+
       <div class="card" data-cat="agentic">
         <div class="card-top"><h3>Multi-Agent Supply Chain Orchestrator</h3></div>
         <div class="stack-tags"><span class="stack-tag">Python</span><span class="stack-tag">LangGraph</span><span class="stack-tag">Kafka</span><span class="stack-tag">Redis</span><span class="stack-tag">MCP</span><span class="stack-tag">A2A</span><span class="stack-tag">Claude API</span></div>
