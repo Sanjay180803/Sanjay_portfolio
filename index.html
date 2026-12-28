@@ -582,7 +582,7 @@
         <div class="stack-tags"><span class="stack-tag">PyTorch</span><span class="stack-tag">Diffusion</span><span class="stack-tag">wav2vec2</span><span class="stack-tag">HiFi-GAN</span><span class="stack-tag">MetricGAN+</span></div>
         <ul>
           <li>Built a 30-step conditional diffusion process in wav2vec2 embedding space that simulates moderate dysarthria (hold-warp elongation, articulation, phonation, pause/rhythm) without parallel clean/dysarthric data.</li>
-          <li>Trained a text-conditioned reverse denoiser with a learned scale gate, sampling in 5 steps instead of 30; decoded via HiFi-GAN to <b>0.864 STOI</b> and <b>2.829 PESQ</b> on TORGO.</li>
+          <li>Trained a text-conditioned reverse denoiser with a learned scale gate, sampling in 5 steps instead of 30; preserved <b>0.864 STOI</b> and <b>2.829 PESQ</b> relative to the dysarthric input on TORGO, and traced the lack of ASR gain mainly to vocoder artifacts.</li>
         </ul>
         <div class="card-links"><a href="https://github.com/Sanjay180803/Dysarthric-Speech-reconstruction-using-Diffusion-Theory" target="_blank">Repository</a></div>
       </div>
@@ -636,8 +636,8 @@
         <div class="card-top"><h3>Streamora: AI-Powered Streaming Recommendation System</h3></div>
         <div class="stack-tags"><span class="stack-tag">PyTorch</span><span class="stack-tag">ONNX</span><span class="stack-tag">FastAPI</span><span class="stack-tag">Redis</span><span class="stack-tag">Kafka</span><span class="stack-tag">Docker</span><span class="stack-tag">AWS EC2</span></div>
         <ul>
-          <li>Benchmarked BERT4Rec against SASRec and GRU-LightGCN, reaching <b>HR@10 0.309</b> on <b>649K</b> interactions.</li>
-          <li>Deployed with Redis caching and a Kafka feedback pipeline, cutting cache-hit latency to under <b>2ms</b> from 150ms.</li>
+          <li>Compared BERT4Rec and SASRec on Netflix UK data (<b>110K users</b>, <b>9.4K titles</b>); SASRec led with <b>0.221 test HR@10</b> against 0.155.</li>
+          <li>Served both models through ONNX Runtime with Redis caching, Thompson-sampling traffic routing, and user feedback events published to Kafka.</li>
         </ul>
         <div class="card-links"><a href="https://github.com/RP-1106/Streamora-Recommendation-System" target="_blank">Repository</a></div>
       </div>
@@ -660,18 +660,18 @@
         <div class="card-top"><h3>Patient Education &amp; Policy Q&amp;A Retrieval Gateway</h3></div>
         <div class="stack-tags"><span class="stack-tag">Python</span><span class="stack-tag">FastAPI</span><span class="stack-tag">Qdrant</span><span class="stack-tag">Redis</span><span class="stack-tag">BM25</span><span class="stack-tag">Cross-Encoder Reranking</span></div>
         <ul>
-          <li>Built a jurisdiction-scoped RAG backend with hybrid BM25 + vector retrieval, correcting a mismatched ranking to a top-1 tie.</li>
-          <li>Diagnosed a bi-encoder failure mode via a 23-question eval harness; cross-encoder reranking raised adversarial refusal accuracy <b>58.3% &rarr; 83.3%</b>.</li>
+          <li>Built a jurisdiction-scoped retrieval backend with hybrid BM25 + vector search, cross-encoder reranking, and a two-stage confidence gate that refuses unsupported questions.</li>
+          <li>Built a <b>113-question</b> eval suite that runs in CI: <b>0</b> jurisdiction violations and <b>70%</b> accuracy on adversarial questions, with near-miss failures traced to the general-domain reranker.</li>
         </ul>
         <div class="card-links"><a href="https://github.com/Sanjay180803/Paitent-Education-Retrieval" target="_blank">Repository</a></div>
       </div>
 
       <div class="card" data-cat="agentic" data-also="health">
         <div class="card-top"><h3>Bridging Medical Deserts: Agentic AI Coordination Engine</h3></div>
-        <div class="stack-tags"><span class="stack-tag">Python</span><span class="stack-tag">LangChain</span><span class="stack-tag">FAISS</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">GeoPandas</span></div>
+        <div class="stack-tags"><span class="stack-tag">Python</span><span class="stack-tag">LangGraph</span><span class="stack-tag">LangChain</span><span class="stack-tag">Chroma</span><span class="stack-tag">SQLite</span><span class="stack-tag">FastAPI</span></div>
         <ul>
-          <li>Built an agentic query engine over 4 relational datasets (7,482 doctors, 150 hospitals) routing queries to dynamic SQL generation or geospatial filtering.</li>
-          <li>Evaluated intent classification on 100 test queries: <b>92%</b> accuracy, <b>95%</b> agreement with manual expert lookup.</li>
+          <li>Built a LangGraph multi-agent query engine over US healthcare provider data (<b>7,482 doctors</b>, <b>150 facilities</b>) that routes questions to read-only text-to-SQL, semantic search, or analytics agents.</li>
+          <li>Wrote a <b>100-question</b> hand-labeled intent-classification eval set and harness, with CI tests covering supervisor routing for every intent.</li>
         </ul>
         <div class="card-links"><a href="https://github.com/Sanjay180803/Bridging-Medical-Deserts-Agentic-AI-Coordination-Engine-for-Global-Healthcare" target="_blank">Repository</a></div>
       </div>
@@ -683,7 +683,7 @@
         <div class="stack-tags"><span class="stack-tag">Python</span><span class="stack-tag">FastAPI</span><span class="stack-tag">Redis</span><span class="stack-tag">Docker Compose</span><span class="stack-tag">HMAC/JWT</span></div>
         <ul>
           <li>Built a Breakwater-inspired (OSDI'20) admission-control gateway issuing HMAC-signed, replay-proof credits with trust-aware throttling, achieving <b>100%</b> replay rejection and auto-blocking clients after <b>3</b> violations.</li>
-          <li>Found isolated replicas over-admitting <b>4x</b> budget; fixed via a Redis-backed ledger with atomic Lua scripts at just <b>+1.5ms</b> added latency.</li>
+          <li>Found isolated replicas over-admitting <b>4x</b> budget; fixed via a Redis-backed ledger with atomic Lua scripts, adding <b>0.08&ndash;0.10 ms</b> p50 per reservation with Redis on the same host.</li>
         </ul>
         <div class="card-links">
           <a href="https://github.com/Sanjay180803/secure-admission-gateway-distributed" target="_blank">Repository</a>
@@ -694,8 +694,8 @@
         <div class="card-top"><h3>Nexus: AI-Augmented Project Management Platform</h3></div>
         <div class="stack-tags"><span class="stack-tag">FastAPI</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">React</span><span class="stack-tag">Docker</span><span class="stack-tag">AWS EC2</span><span class="stack-tag">GitHub Actions</span><span class="stack-tag">Locust</span></div>
         <ul>
-          <li>Deployed a full-stack platform on AWS EC2 with JWT-authenticated REST APIs and automated CI/CD.</li>
-          <li>Load tested under <b>500 concurrent users</b>, diagnosed an N+1 query and connection-pool bottleneck, and cut p95 response time from <b>2.8s to under 500ms</b>.</li>
+          <li>Built a React, FastAPI and PostgreSQL project manager with JWT auth, deployed to AWS EC2 through GitHub Actions, that auto-prioritizes every new task with zero-shot BART classification.</li>
+          <li>Load tested with Locust at <b>500 concurrent users</b> with <b>sub-500 ms</b> inference latency.</li>
         </ul>
         <div class="card-links"><a href="https://github.com/Sanjay180803/Nexus" target="_blank">Repository</a></div>
       </div>
